@@ -1,10 +1,8 @@
+
 # Customer Churn Analysis & Prediction
 
-**Author:** Tharun Kumar Srinivasan  
-**GitHub:** [github.com/Tharun-Design](https://github.com/Tharun-Design)  
-**Live Dashboard:** [tharun-design.github.io/customer-churn-analysis/dashboard.html](https://tharun-design.github.io/customer-churn-analysis/dashboard.html)  
-**Project Page:** [tharun-design.github.io/customer-churn-analysis](https://tharun-design.github.io/customer-churn-analysis/)  
-**LinkedIn:** [linkedin.com/in/tharun-kumar-srinivasan](https://linkedin.com/in/tharun-kumar-srinivasan)
+**Author:** Gunjan Gohatre  
+**GitHub:** [github.com/gohatre-gunjan](https://github.com/gohatre-gunjan)
 
 ---
 
@@ -12,7 +10,7 @@
 
 An end-to-end data science project that analyses customer churn for a telecom company, builds a machine learning prediction model, and serves predictions through a REST API integrated into an interactive web dashboard.
 
-The project covers the complete data science workflow — from raw data exploration and SQL business queries to a tuned XGBoost model deployed via FastAPI, with a fully interactive dashboard built in HTML, CSS, and JavaScript hosted on GitHub Pages.
+The project covers the complete data science workflow — from raw data exploration and SQL business queries to a tuned XGBoost model deployed via FastAPI, with an interactive dashboard built using HTML, CSS, and JavaScript.
 
 **Business Problem:** A telecom company loses approximately 26.5% of customers every quarter, representing $139,131 in monthly revenue at risk. This project identifies the drivers of churn, predicts which customers are likely to leave, and provides actionable retention recommendations.
 
@@ -22,10 +20,8 @@ The project covers the complete data science workflow — from raw data explorat
 
 | Resource | URL |
 |----------|-----|
-| Interactive Dashboard | [View Dashboard](https://tharun-design.github.io/customer-churn-analysis/dashboard.html) |
-| Project Showcase Page | [View Project Page](https://tharun-design.github.io/customer-churn-analysis/) |
-| GitHub Repository | [View Repository](https://github.com/Tharun-Design/customer-churn-analysis) |
-| API (local) | `http://localhost:8000/docs` |
+| GitHub Repository | [View Repository](https://github.com/gohatre-gunjan/customer-churn-analysis) |
+| API Documentation (local) | `http://localhost:8000/docs` |
 
 ---
 
@@ -45,107 +41,103 @@ The project covers the complete data science workflow — from raw data explorat
 
 ## Project Architecture
 
-```
+```text
 RAW DATA (Kaggle CSV — 7,043 customers)
-         |
-         v
+        |
+        v
 +---------------------------+
-|   src/data_cleaning.py    |   Cleaning pipeline — fix types, encode,
-|   src/setup_database.py   |   feature engineer, load into SQLite DB
+|   src/data_cleaning.py    |   Cleaning pipeline
+|   src/setup_database.py   |   Feature engineering and SQLite
 +---------------------------+
-         |
-         v
+        |
+        v
 +---------------------------+        +----------------------------+
 |   notebooks/01_EDA.ipynb  |        | queries/ (10 SQL files)    |
 |   10-section EDA          |        | Business questions on      |
 |   Seaborn + Plotly charts |        | churn, revenue, segments   |
 +---------------------------+        +----------------------------+
-         |                                      |
-         +------------------+-------------------+
-                            |
-                            v
-             +-----------------------------+
-             | notebooks/                  |
-             | 03_ML_Model_Comparison.ipynb|   5 models trained + SHAP
-             | 04_Hyperparameter_Tuning    |   RandomizedSearchCV tuning
-             +-----------------------------+
-                            |
-               +------------+------------+
-               |                         |
-               v                         v
-  +------------------------+   +----------------------+
-  |  models/               |   |  reports/            |
-  |  final_xgboost_tuned   |   |  model_comparison    |
-  |  imputer.pkl           |   |  shap_importance     |
-  |  feature_names.pkl     |   |  best_hyperparams    |
-  +------------------------+   +----------------------+
-               |
-               v
-  +---------------------------+
-  |   api/main.py (FastAPI)   |   POST /predict
-  |   Input via Pydantic      |   Returns probability + risk level
-  |   XGBoost model served    |   Swagger docs at /docs
-  +---------------------------+
-               |
-               v
-  +---------------------------+
-  |   docs/dashboard.html     |   HTML / CSS / Chart.js
-  |   7 interactive charts    |   5 sidebar filters (real-time)
-  |   4 KPI cards             |   Hosted free on GitHub Pages
-  +---------------------------+
-               |
-               v
-  +---------------------------+
-  |   docs/index.html         |   Project showcase page
-  |   GitHub Pages            |   tharun-design.github.io/...
-  +---------------------------+
+        |                                      |
+        +------------------+-------------------+
+                           |
+                           v
+            +-----------------------------+
+            | notebooks/                  |
+            | 03_ML_Model_Comparison.ipynb|
+            | 04_Hyperparameter_Tuning    |
+            +-----------------------------+
+                           |
+              +------------+------------+
+              |                         |
+              v                         v
+    +------------------------+   +----------------------+
+    | models/                |   | reports/             |
+    | final_xgboost_tuned    |   | model_comparison     |
+    | imputer.pkl            |   | shap_importance      |
+    | feature_names.pkl      |   | best_hyperparams     |
+    +------------------------+   +----------------------+
+              |
+              v
+    +---------------------------+
+    | api/main.py (FastAPI)     |
+    | Input via Pydantic        |
+    | XGBoost model served      |
+    +---------------------------+
+              |
+              v
+    +---------------------------+
+    | docs/dashboard.html       |
+    | HTML / CSS / Chart.js     |
+    | Interactive dashboard    |
+    +---------------------------+
 ```
 
 ### Data Flow
 
-```
+```text
 CSV --> Clean --> SQLite DB --> EDA + SQL Analysis
-                     |
-                     v
-             Feature Matrix (X, y)
-                     |
-                     v
-           Train 5 ML Models
-           LR | RF | XGB | LGBM | SVM
-                     |
-                     v
-         Hyperparameter Tuning
-         RandomizedSearchCV (30 iter, 5-fold CV)
-                     |
-                     v
-        Best Model: XGBoost (ROC-AUC 84.47%)
-                     |
-              +------+------+
-              |             |
-              v             v
-          Save .pkl     FastAPI /predict
-              |             |
-              v             v
-        Web Dashboard (GitHub Pages)
+                    |
+                    v
+            Feature Matrix (X, y)
+                    |
+                    v
+          Train 5 ML Models
+          LR | RF | XGB | LGBM | SVM
+                    |
+                    v
+        Hyperparameter Tuning
+        RandomizedSearchCV (30 iter, 5-fold CV)
+                    |
+                    v
+       Best Model: XGBoost (ROC-AUC 84.47%)
+                    |
+             +------+------+
+             |             |
+             v             v
+         Save .pkl     FastAPI /predict
+             |             |
+             +------+------+
+                    |
+                    v
+              Web Dashboard
 ```
 
 ---
 
 ## Project Structure
 
-```
+```text
 customer-churn-analysis/
 |
 |-- api/
 |   |-- main.py                        FastAPI REST API
 |   |-- test_api.py                    API test script
-|   |-- requirements.txt               API-specific dependencies
+|   |-- requirements.txt               API dependencies
 |   |-- __init__.py
 |
 |-- notebooks/
 |   |-- 01_EDA.ipynb                   Exploratory data analysis
 |   |-- 02_SQL_Analysis.ipynb          SQL business queries
-|   |-- 03_ML_Model_Comparison.ipynb   5-model comparison + SHAP
+|   |-- 03_ML_Model_Comparison.ipynb   Model comparison + SHAP
 |   |-- 04_Hyperparameter_Tuning.ipynb Tuning + cross validation
 |
 |-- src/
@@ -165,11 +157,11 @@ customer-churn-analysis/
 |   |-- 10_executive_summary.sql
 |
 |-- models/
-|   |-- final_xgboost_tuned.pkl        Production model
-|   |-- imputer.pkl                    Fitted imputer
-|   |-- scaler.pkl                     Fitted scaler
-|   |-- label_encoders.pkl             Fitted encoders
-|   |-- feature_names.pkl              Feature list
+|   |-- final_xgboost_tuned.pkl
+|   |-- imputer.pkl
+|   |-- scaler.pkl
+|   |-- label_encoders.pkl
+|   |-- feature_names.pkl
 |
 |-- reports/
 |   |-- model_comparison_results.csv
@@ -177,9 +169,9 @@ customer-churn-analysis/
 |   |-- shap_feature_importance.csv
 |   |-- best_hyperparameters.csv
 |
-|-- docs/                              GitHub Pages — live dashboard and project page
-|   |-- index.html                     Project showcase page
-|   |-- dashboard.html                 Interactive web dashboard (HTML/CSS/JS)
+|-- docs/
+|   |-- index.html
+|   |-- dashboard.html
 |   |-- model_comparison.png
 |   |-- roc_curves.png
 |   |-- confusion_matrix.png
@@ -191,10 +183,10 @@ customer-churn-analysis/
 |   |-- tuned_vs_baseline.png
 |
 |-- data/
-|   |-- raw/                           Original dataset (not tracked)
-|   |-- cleaned/                       Processed dataset
+|   |-- raw/
+|   |-- cleaned/
 |
-|-- render.yaml                        Render deployment config
+|-- render.yaml
 |-- requirements.txt
 |-- .gitignore
 |-- README.md
@@ -225,7 +217,7 @@ customer-churn-analysis/
 |----------|---------|
 | Source | [Kaggle — Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) |
 | Records | 7,043 customers |
-| Features | 21 (demographics, account info, services) |
+| Features | 21 |
 | Target | Churn (Yes / No) |
 
 ---
@@ -240,7 +232,7 @@ customer-churn-analysis/
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/Tharun-Design/customer-churn-analysis.git
+git clone https://github.com/gohatre-gunjan/customer-churn-analysis.git
 cd customer-churn-analysis
 ```
 
@@ -266,17 +258,14 @@ pip install -r requirements.txt
 
 Download the dataset from [Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) and place it at:
 
-```
+```text
 data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
 ```
 
 ### Step 5 — Run the data pipeline
 
 ```bash
-# Clean the raw data
 python src/data_cleaning.py
-
-# Load into SQLite database
 python src/setup_database.py
 ```
 
@@ -284,21 +273,17 @@ python src/setup_database.py
 
 ## Dashboard
 
-The interactive dashboard is built in pure HTML, CSS, and JavaScript using Chart.js. It is hosted on GitHub Pages with no server required.
-
-**Live URL:**
-```
-https://tharun-design.github.io/customer-churn-analysis/dashboard.html
-```
+The interactive dashboard is built using HTML, CSS, JavaScript, and Chart.js.
 
 **Features:**
+
 - Sidebar with 5 real-time filters — Contract Type, Internet Service, Payment Method, Churn Status, Senior Citizen
 - 4 KPI cards updating dynamically on filter change
-- 7 interactive charts — Contract, Tenure, Payment, Internet + Tech Support, Revenue donut, Charges distribution, Services dual-axis
-- Retention Priority List table with progress bars
+- 7 interactive charts
+- Retention Priority List table
 - Business insight banners below each chart
 
-To view locally, simply open `docs/dashboard.html` in any browser. No installation required.
+To view locally, open `docs/dashboard.html` in a browser.
 
 ---
 
@@ -308,7 +293,9 @@ To view locally, simply open `docs/dashboard.html` in any browser. No installati
 python -m uvicorn api.main:app --reload --port 8000
 ```
 
-Interactive API documentation is available at `http://localhost:8000/docs`
+Interactive API documentation:
+
+`http://localhost:8000/docs`
 
 ---
 
@@ -317,36 +304,34 @@ Interactive API documentation is available at `http://localhost:8000/docs`
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/` | Health check and model status |
-| GET | `/model-info` | Model name, features, and performance metrics |
+| GET | `/model-info` | Model name, features, and performance |
 | POST | `/predict` | Single customer churn prediction |
 | POST | `/predict-batch` | Batch prediction for up to 100 customers |
 
 ### Sample Request
 
-```bash
-curl -X POST "http://localhost:8000/predict" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "gender": "Male",
-    "SeniorCitizen": 0,
-    "Partner": "No",
-    "Dependents": "No",
-    "tenure": 2,
-    "PhoneService": "Yes",
-    "MultipleLines": "No",
-    "InternetService": "Fiber optic",
-    "OnlineSecurity": "No",
-    "OnlineBackup": "No",
-    "DeviceProtection": "No",
-    "TechSupport": "No",
-    "StreamingTV": "No",
-    "StreamingMovies": "No",
-    "Contract": "Month-to-month",
-    "PaperlessBilling": "Yes",
-    "PaymentMethod": "Electronic check",
-    "MonthlyCharges": 79.85,
-    "TotalCharges": 159.70
-  }'
+```json
+{
+  "gender": "Male",
+  "SeniorCitizen": 0,
+  "Partner": "No",
+  "Dependents": "No",
+  "tenure": 2,
+  "PhoneService": "Yes",
+  "MultipleLines": "No",
+  "InternetService": "Fiber optic",
+  "OnlineSecurity": "No",
+  "OnlineBackup": "No",
+  "DeviceProtection": "No",
+  "TechSupport": "No",
+  "StreamingTV": "No",
+  "StreamingMovies": "No",
+  "Contract": "Month-to-month",
+  "PaperlessBilling": "Yes",
+  "PaymentMethod": "Electronic check",
+  "MonthlyCharges": 79.85,
+  "TotalCharges": 159.70
+}
 ```
 
 ### Sample Response
@@ -368,10 +353,10 @@ curl -X POST "http://localhost:8000/predict" \
 
 | Notebook | Description |
 |----------|-------------|
-| `01_EDA.ipynb` | Data quality checks, distributions, and 10-section exploratory analysis with business insights |
-| `02_SQL_Analysis.ipynb` | 10 SQL queries answering business questions on churn by contract, tenure, payment, revenue, and demographics |
-| `03_ML_Model_Comparison.ipynb` | Training and comparing Logistic Regression, Random Forest, XGBoost, LightGBM, and SVM — includes SHAP feature importance, beeswarm, and waterfall plots |
-| `04_Hyperparameter_Tuning.ipynb` | RandomizedSearchCV tuning of top 3 models, learning curves, and 5-fold cross validation with boxplot stability analysis |
+| `01_EDA.ipynb` | Data quality checks, distributions, and exploratory analysis |
+| `02_SQL_Analysis.ipynb` | SQL queries on churn, revenue, and demographics |
+| `03_ML_Model_Comparison.ipynb` | Model training, comparison, and SHAP feature importance |
+| `04_Hyperparameter_Tuning.ipynb` | RandomizedSearchCV tuning and cross validation |
 
 ---
 
@@ -391,21 +376,21 @@ curl -X POST "http://localhost:8000/predict" \
 
 **Primary metric: ROC-AUC**
 
-The retention team contacts a fixed number of customers per month. ROC-AUC measures how accurately the model ranks customers by churn risk, which directly determines campaign ROI.
+ROC-AUC measures how accurately the model ranks customers by churn risk, helping prioritize retention campaigns.
 
 **Winner: XGBoost (Tuned)**
-- Highest ROC-AUC after hyperparameter tuning: 84.47%
-- Recall of 84.76% — catches 85 out of every 100 churners before they leave
+
+- ROC-AUC: 84.47%
+- Recall: 84.76%
 - Tuning method: RandomizedSearchCV, 30 iterations, 5-fold StratifiedKFold
-- Cross-validation stability: 84.76% +/- 1.21% across folds
 
 ### Top Churn Drivers (SHAP)
 
-1. Tenure — shorter tenure correlates strongly with higher churn risk
-2. Contract type — month-to-month customers are at the highest risk
-3. Monthly charges — higher charges increase churn likelihood
-4. Internet service — Fiber optic without Tech Support is the highest-risk combination
-5. Payment method — electronic check users churn at nearly 3x the rate of auto-pay customers
+1. Tenure — shorter tenure correlates with higher churn risk.
+2. Contract type — month-to-month customers are at higher risk.
+3. Monthly charges — higher charges increase churn likelihood.
+4. Internet service — Fiber optic without Tech Support is a high-risk combination.
+5. Payment method — electronic check users have higher churn rates.
 
 ---
 
@@ -414,46 +399,44 @@ The retention team contacts a fixed number of customers per month. ROC-AUC measu
 | Segment | Churn Rate | Recommendation |
 |---------|------------|----------------|
 | Month-to-month contracts | 42.7% | Offer incentives to upgrade to annual plans |
-| Customers in first 12 months | 47.4% | Implement structured onboarding programme |
-| Fiber optic without Tech Support | 41.0% | Proactive Tech Support upsell campaign |
-| Electronic check payment | 45.3% | Discount to switch to automatic payment |
-| Customers with 1-2 services | 44.9% | Cross-sell additional services at onboarding |
+| Customers in first 12 months | 47.4% | Implement structured onboarding |
+| Fiber optic without Tech Support | 41.0% | Proactive Tech Support campaign |
+| Electronic check payment | 45.3% | Encourage automatic payments |
+| Customers with 1-2 services | 44.9% | Cross-sell additional services |
 
 ---
 
 ## Running the Tests
 
-Ensure the API is running first, then in a second terminal:
+Ensure the API is running first, then open a second terminal:
 
 ```bash
 python api/test_api.py
 ```
-
-This runs 5 automated tests: health check, model info endpoint, high-risk customer prediction, low-risk customer prediction, and batch prediction.
 
 ---
 
 ## Project Roadmap
 
 - [x] Week 1 — Data cleaning and exploratory data analysis
-- [x] Week 2 — SQL analysis (10 business queries)
-- [x] Week 3 — Interactive web dashboard (HTML/CSS/Chart.js)
+- [x] Week 2 — SQL analysis
+- [x] Week 3 — Interactive web dashboard
 - [x] Week 4 — GitHub Pages deployment
-- [x] Week 5 — ML model comparison (5 models + SHAP explainability)
-- [x] Week 6 — Hyperparameter tuning and cross validation
-- [x] Week 7 — FastAPI REST API with Swagger documentation
-- [x] Week 8 — Complete project with live GitHub Pages dashboard
-
+- [x] Week 5 — ML model comparison and SHAP
+- [x] Week 6 — Hyperparameter tuning
+- [x] Week 7 — FastAPI REST API
+- [x] Week 8 — Project integration
 
 ---
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
 
 ---
 
 ## Contact
 
-**Tharun Kumar Srinivasan**  
-[LinkedIn](https://linkedin.com/in/tharun-kumar-srinivasan) &nbsp;|&nbsp; [GitHub](https://github.com/Tharun-Design)
+**Gunjan Gohatre**
+
+[GitHub](https://github.com/gohatre-gunjan)

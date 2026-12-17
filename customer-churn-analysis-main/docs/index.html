@@ -1,28 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Customer Churn Analysis — Tharun Kumar Srinivasan</title>
+<title>Customer Churn Analysis — Gunjan Gohatre</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --dark:    #0a2518;
-    --forest:  #0d3b2e;
+    --dark: #0a2518;
+    --forest: #0d3b2e;
     --primary: #1a7f5a;
-    --accent:  #4eca7f;
-    --lime:    #a8f5c0;
-    --danger:  #e05555;
-    --amber:   #e8a030;
-    --bg:      #f5f7f5;
+    --accent: #4eca7f;
+    --lime: #a8f5c0;
+    --danger: #e05555;
+    --amber: #e8a030;
+    --bg: #f5f7f5;
     --surface: #ffffff;
-    --border:  #d8e8de;
-    --text:    #0d1f1a;
-    --muted:   #5a7168;
+    --border: #d8e8de;
+    --text: #0d1f1a;
+    --muted: #5a7168;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -33,7 +33,6 @@
     overflow-x: hidden;
   }
 
-  /* ── Noise texture overlay ── */
   body::before {
     content: '';
     position: fixed;
@@ -43,7 +42,6 @@
     z-index: 0;
   }
 
-  /* ── Nav ── */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -84,7 +82,6 @@
 
   .nav-links a:hover { color: var(--accent); }
 
-  /* ── Hero ── */
   .hero {
     min-height: 100vh;
     background: linear-gradient(160deg, var(--dark) 0%, var(--forest) 50%, #1a4a35 100%);
@@ -104,7 +101,6 @@
     clip-path: ellipse(55% 100% at 50% 100%);
   }
 
-  /* Grid background */
   .hero-grid {
     position: absolute;
     inset: 0;
@@ -114,7 +110,6 @@
     background-size: 60px 60px;
   }
 
-  /* Glow orb */
   .hero-orb {
     position: absolute;
     width: 600px;
@@ -215,6 +210,7 @@
     background: var(--accent);
     color: var(--dark);
   }
+
   .btn-primary:hover {
     background: var(--lime);
     transform: translateY(-1px);
@@ -226,13 +222,13 @@
     color: rgba(255,255,255,0.8);
     border: 1px solid rgba(255,255,255,0.2);
   }
+
   .btn-outline:hover {
     border-color: var(--accent);
     color: var(--accent);
     transform: translateY(-1px);
   }
 
-  /* Hero stats */
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -251,6 +247,7 @@
     text-align: center;
     transition: background 0.2s;
   }
+
   .stat:hover { background: rgba(78,202,127,0.06); }
 
   .stat-value {
@@ -271,10 +268,9 @@
 
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  /* ── Section base ── */
   section {
     position: relative;
     z-index: 1;
@@ -311,7 +307,6 @@
     margin-bottom: 3rem;
   }
 
-  /* ── Pipeline ── */
   .pipeline {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -344,6 +339,7 @@
     position: relative;
     transition: background 0.2s;
   }
+
   .pipeline-step:last-child { border-right: none; }
   .pipeline-step:hover { background: #f0f7f3; }
 
@@ -381,7 +377,6 @@
     font-family: 'JetBrains Mono', monospace;
   }
 
-  /* ── Results grid ── */
   .results-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -397,16 +392,18 @@
     border-top: 3px solid var(--border);
     transition: transform 0.2s, box-shadow 0.2s;
   }
+
   .result-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 12px 32px rgba(13,59,46,0.08);
   }
-  .result-card.red   { border-top-color: var(--danger); }
+
+  .result-card.red { border-top-color: var(--danger); }
   .result-card.amber { border-top-color: var(--amber); }
   .result-card.green { border-top-color: var(--primary); }
-  .result-card.teal  { border-top-color: #2e86ab; }
-  .result-card.lime  { border-top-color: var(--accent); }
-  .result-card.dark  { border-top-color: var(--forest); }
+  .result-card.teal { border-top-color: #2e86ab; }
+  .result-card.lime { border-top-color: var(--accent); }
+  .result-card.dark { border-top-color: var(--forest); }
 
   .result-label {
     font-size: 0.7rem;
@@ -430,7 +427,6 @@
     color: var(--muted);
   }
 
-  /* ── Model table ── */
   .model-table {
     width: 100%;
     border-collapse: collapse;
@@ -460,8 +456,8 @@
 
   .model-table tr:last-child td { border-bottom: none; }
   .model-table tr:hover td { background: #f0f7f3; }
-
   .model-table tr.winner td { background: rgba(78,202,127,0.06); }
+
   .model-table tr.winner td:first-child {
     border-left: 3px solid var(--accent);
   }
@@ -474,10 +470,10 @@
     font-weight: 700;
     font-family: 'JetBrains Mono', monospace;
   }
-  .badge-green { background: rgba(78,202,127,0.15); color: var(--primary); }
-  .badge-best  { background: var(--accent); color: var(--dark); }
 
-  /* ── Tech stack ── */
+  .badge-green { background: rgba(78,202,127,0.15); color: var(--primary); }
+  .badge-best { background: var(--accent); color: var(--dark); }
+
   .tech-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -491,6 +487,7 @@
     padding: 1.4rem;
     transition: border-color 0.2s;
   }
+
   .tech-card:hover { border-color: var(--accent); }
 
   .tech-category {
@@ -519,7 +516,6 @@
     letter-spacing: 0.02em;
   }
 
-  /* ── API section ── */
   .api-section {
     background: var(--forest);
     color: white;
@@ -548,6 +544,7 @@
     padding: 0.9rem 1.1rem;
     transition: background 0.2s;
   }
+
   .endpoint:hover { background: rgba(78,202,127,0.08); }
 
   .method {
@@ -559,7 +556,8 @@
     min-width: 40px;
     text-align: center;
   }
-  .method-get  { background: rgba(46,134,171,0.3); color: #7ec8e3; }
+
+  .method-get { background: rgba(46,134,171,0.3); color: #7ec8e3; }
   .method-post { background: rgba(78,202,127,0.2); color: var(--accent); }
 
   .endpoint-path {
@@ -590,12 +588,11 @@
     white-space: pre;
   }
 
-  .code-key   { color: #7ec8e3; }
-  .code-str   { color: #a8f5c0; }
-  .code-num   { color: #ffb347; }
-  .code-bool  { color: var(--accent); }
+  .code-key { color: #7ec8e3; }
+  .code-str { color: #a8f5c0; }
+  .code-num { color: #ffb347; }
+  .code-bool { color: var(--accent); }
 
-  /* ── Findings ── */
   .findings-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -612,6 +609,7 @@
     align-items: flex-start;
     transition: transform 0.2s;
   }
+
   .finding-card:hover { transform: translateX(4px); }
 
   .finding-rate {
@@ -635,7 +633,6 @@
     line-height: 1.4;
   }
 
-  /* ── Footer ── */
   footer {
     background: var(--dark);
     color: rgba(255,255,255,0.4);
@@ -656,18 +653,15 @@
     margin-bottom: 1rem;
   }
 
-  /* ── Section alternating bg ── */
   .bg-white { background: var(--surface); }
   .bg-tinted { background: #f0f7f3; }
 
-  /* ── Divider ── */
   .divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--border), transparent);
     margin: 0;
   }
 
-  /* ── Responsive ── */
   @media (max-width: 768px) {
     .hero-stats { grid-template-columns: repeat(2, 1fr); }
     .pipeline-steps { grid-template-columns: 1fr 1fr; }
@@ -681,20 +675,18 @@
 </head>
 <body>
 
-<!-- Nav -->
 <nav>
-  <a href="#" class="nav-brand">Tharun Kumar Srinivasan</a>
+  <a href="#" class="nav-brand">Gunjan Gohatre</a>
   <ul class="nav-links">
     <li><a href="#overview">Overview</a></li>
     <li><a href="#results">Results</a></li>
     <li><a href="#models">Models</a></li>
     <li><a href="#api">API</a></li>
     <li><a href="#stack">Stack</a></li>
-    <li><a href="https://github.com/Tharun-Design/customer-churn-analysis" target="_blank">GitHub</a></li>
+    <li><a href="https://github.com/gohatre-gunjan/customer-churn-analysis" target="_blank">GitHub</a></li>
   </ul>
 </nav>
 
-<!-- Hero -->
 <section class="hero">
   <div class="hero-grid"></div>
   <div class="hero-orb"></div>
@@ -709,7 +701,7 @@
       <a href="./dashboard.html" target="_blank" class="btn btn-primary">
         View Live Dashboard
       </a>
-      <a href="https://github.com/Tharun-Design/customer-churn-analysis" target="_blank" class="btn btn-outline">
+      <a href="https://github.com/gohatre-gunjan/customer-churn-analysis" target="_blank" class="btn btn-outline">
         View on GitHub
       </a>
     </div>
@@ -735,7 +727,6 @@
   </div>
 </section>
 
-<!-- Pipeline -->
 <section id="overview" class="bg-white">
   <div class="container">
     <div class="section-label">Project Pipeline</div>
@@ -780,7 +771,6 @@
 
 <div class="divider"></div>
 
-<!-- Results -->
 <section id="results" class="bg-tinted">
   <div class="container">
     <div class="section-label">Business Intelligence</div>
@@ -824,7 +814,6 @@
 
 <div class="divider"></div>
 
-<!-- Models -->
 <section id="models" class="bg-white">
   <div class="container">
     <div class="section-label">Machine Learning</div>
@@ -904,7 +893,6 @@
 
 <div class="divider"></div>
 
-<!-- API -->
 <section id="api" class="api-section">
   <div class="container">
     <div class="section-label" style="color: var(--accent);">REST API</div>
@@ -961,7 +949,6 @@
 
 <div class="divider"></div>
 
-<!-- Findings -->
 <section class="bg-tinted">
   <div class="container">
     <div class="section-label">Business Recommendations</div>
@@ -1003,7 +990,6 @@
 
 <div class="divider"></div>
 
-<!-- Stack -->
 <section id="stack" class="bg-white">
   <div class="container">
     <div class="section-label">Technology</div>
@@ -1068,14 +1054,12 @@
   </div>
 </section>
 
-<!-- Footer -->
 <footer>
   <div class="footer-links">
-    <a href="https://github.com/Tharun-Design/customer-churn-analysis" target="_blank">GitHub Repository</a>
+    <a href="https://github.com/gohatre-gunjan/customer-churn-analysis" target="_blank">GitHub Repository</a>
     <a href="./dashboard.html" target="_blank">Live Dashboard</a>
-    <a href="https://linkedin.com/in/tharun-kumar-srinivasan" target="_blank">LinkedIn</a>
   </div>
-  <div>Built by Tharun Kumar Srinivasan &mdash; Data Science Portfolio Project</div>
+  <div>Built by Gunjan Gohatre &mdash; Data Science Portfolio Project</div>
   <div style="margin-top: 0.4rem; font-size: 0.75rem;">
     Python &middot; Streamlit &middot; FastAPI &middot; XGBoost &middot; SHAP
   </div>

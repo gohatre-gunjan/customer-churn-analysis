@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Customer Churn Analytics — Tharun Kumar Srinivasan</title>
+<title>Customer Churn Analytics — Gunjan Gohatre</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
@@ -82,7 +83,7 @@ footer a{color:var(--primary);text-decoration:none;}
       </svg>
     </div>
     <div class="brand-name">Churn Analytics</div>
-    <div class="brand-sub">Tharun Kumar Srinivasan</div>
+    <div class="brand-sub">Gunjan Gohatre</div>
   </div>
 
   <div class="sidebar-filters">
@@ -143,14 +144,14 @@ footer a{color:var(--primary);text-decoration:none;}
   <div class="sidebar-meta">
     <div class="meta-line">Dataset: Telco Customer Churn</div>
     <div class="meta-line">Records: 7,043 customers</div>
-    <div class="meta-line"><a href="https://github.com/Tharun-Design/customer-churn-analysis" target="_blank">github.com/Tharun-Design</a></div>
+    <div class="meta-line"><a href="https://github.com/gohatre-gunjan/customer-churn-analysis" target="_blank">github.com/gohatre-gunjan</a></div>
   </div>
 </aside>
 
 <main class="main">
   <div class="page-hdr">
     <div class="hdr-title">Customer Churn Analytics Dashboard</div>
-    <div class="hdr-sub">Telco Customer Retention Intelligence &mdash; Tharun Kumar Srinivasan</div>
+    <div class="hdr-sub">Telco Customer Retention Intelligence &mdash; Gunjan Gohatre</div>
     <div class="hdr-meta" id="hdrMeta">Showing all 7,043 customers &nbsp;|&nbsp; Dataset: Telco Customer Churn (Kaggle)</div>
   </div>
 
@@ -225,7 +226,7 @@ footer a{color:var(--primary);text-decoration:none;}
   <footer>
     Dataset: Telco Customer Churn &mdash; Kaggle (7,043 records) &nbsp;&middot;&nbsp;
     Stack: Python &middot; FastAPI &middot; XGBoost &middot; HTML/CSS/Chart.js &nbsp;&middot;&nbsp;
-    <a href="https://github.com/Tharun-Design/customer-churn-analysis" target="_blank">github.com/Tharun-Design</a>
+    <a href="https://github.com/gohatre-gunjan/customer-churn-analysis" target="_blank">github.com/gohatre-gunjan</a>
   </footer>
 </main>
 
@@ -261,7 +262,7 @@ const churnRates = {
   'One year|No|Electronic check':    0.08,
   'One year|No|Mailed check':        0.05,
   'One year|No|Bank transfer (automatic)':  0.04,
-  'One year|No|Credit card (automatic)':    0.04,
+  'One year|No|Credit card (automatic)':   0.04,
   'Two year|Fiber optic|Electronic check': 0.09,
   'Two year|Fiber optic|Mailed check':     0.05,
   'Two year|Fiber optic|Bank transfer (automatic)': 0.04,
@@ -387,7 +388,7 @@ function update() {
   document.getElementById('kChargeSub').textContent = `vs $${avgRe.toFixed(2)} for retained`;
   document.getElementById('kDiff').textContent    = `+$${(avgCh - avgRe).toFixed(2)} higher`;
   document.getElementById('kRet').textContent     = re.length.toLocaleString();
-  document.getElementById('kRetSub').textContent  = (re.length/total*100).toFixed(1) + '% retention rate';
+  document.getElementById('kRetSub').textContent  = (total > 0 ? re.length/total*100 : 0).toFixed(1) + '% retention rate';
 
   // Filter notice
   const isDefault = ['fContract','fInternet','fPayment','fChurn','fSenior'].every(id => document.getElementById(id).value === 'all');
